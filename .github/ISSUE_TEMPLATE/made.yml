@@ -1,0 +1,15 @@
+name: Something you made
+description: A story, a drawing, a video, or a valley of your own
+body:
+  - type: textarea
+    id: made
+    attributes:
+      label: Show it
+      description: Put in a link, or drag a picture into this field.
+    validations:
+      required: true
+  - type: textarea
+    id: story
+    attributes:
+      label: How did it come about?
+      description: Only if you like to tell.

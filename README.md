@@ -8,9 +8,11 @@ Now imagine there is a lake behind your words. The old mill turns, smoke rises f
 
 ### [Come in and look around](https://amiralisalmani.github.io/Yumeji/)
 
-The whole valley is open in your browser. For a visit you don't have to install anything.
+The whole valley is open in your browser. For a visit you don't have to install anything. And if you want to stay, [one line takes it home](#take-the-valley-home).
 
-![A terminal window with a snowy lake at night behind its text. Somebody types "yumeji fireworks", golden fireworks open over the far shore, a woman comes running to the man at the lake, and they watch together.](docs/pictures/film.webp)
+![A terminal window with a lake behind its words. While somebody works in it, the year goes by: in spring he braids her hair under the cherry tree, in summer they skip stones, in autumn he puts his coat around her shoulders, and in winter they have tea by the light of a lantern while golden fireworks open over the lake.](docs/pictures/film.webp)
+
+This is a whole year in half a minute. For the film they hurried a little. In your terminal every season stays as long as it does outside your window.
 
 ## It all happens by itself
 
@@ -20,21 +22,18 @@ A day in the valley lasts four hours, so every working day brings you two sunset
 
 You never have to type anything for it. But if you can't wait, one word is enough. `yumeji picnic`, and they bring the basket.
 
-These are some of the things you will see. Click on one, and it plays in your browser:
+Here are nine small moments out of a whole year. Click on one, and it plays in your browser:
 
 <p align="center">
-<a href="https://amiralisalmani.github.io/Yumeji/#braid"><img src="docs/pictures/braid.webp" width="24%" alt="He braids her hair under the cherry tree, and the cat watches." title="The braid"></a>
-<a href="https://amiralisalmani.github.io/Yumeji/#picnic"><img src="docs/pictures/picnic.webp" width="24%" alt="They sit on a blanket at the lake and drink tea." title="The picnic"></a>
-<a href="https://amiralisalmani.github.io/Yumeji/#stones"><img src="docs/pictures/stones.webp" width="24%" alt="They stand at the shore and skip stones." title="Skipping stones"></a>
-<a href="https://amiralisalmani.github.io/Yumeji/#nap"><img src="docs/pictures/nap.webp" width="24%" alt="She sleeps with her head in his lap." title="The nap"></a>
-<a href="https://amiralisalmani.github.io/Yumeji/#lantern"><img src="docs/pictures/lantern.webp" width="24%" alt="They drink tea at night in the light of a lantern." title="Tea by the lantern"></a>
-<a href="https://amiralisalmani.github.io/Yumeji/#hug"><img src="docs/pictures/hug.webp" width="24%" alt="They hold each other on an autumn evening." title="A hug"></a>
-<a href="https://amiralisalmani.github.io/Yumeji/#coat"><img src="docs/pictures/coat.webp" width="24%" alt="He has put his coat around her shoulders." title="His coat"></a>
-<a href="https://amiralisalmani.github.io/Yumeji/#cat"><img src="docs/pictures/cat.webp" width="24%" alt="The cat sleeps on her lap." title="The cat’s place"></a>
-<a href="https://amiralisalmani.github.io/Yumeji/#snowman"><img src="docs/pictures/snowman.webp" width="24%" alt="They have built a snowman." title="The snowman"></a>
-<a href="https://amiralisalmani.github.io/Yumeji/#sketch"><img src="docs/pictures/sketch.webp" width="24%" alt="Wren sits at the lake and draws." title="The sketchbook"></a>
-<a href="https://amiralisalmani.github.io/Yumeji/#train"><img src="docs/pictures/train.webp" width="24%" alt="A small train drives along the far shore." title="The little train"></a>
-<a href="https://amiralisalmani.github.io/Yumeji/#fireworks"><img src="docs/pictures/fireworks.webp" width="24%" alt="Fireworks over the lake, and the two in front of them." title="Fireworks"></a>
+<a href="https://amiralisalmani.github.io/Yumeji/#sketch"><img src="docs/pictures/sketch.webp" width="32%" alt="Wren draws by the lake. The cat lies down on her drawing, and she puts a hand to her forehead." title="The sketchbook"></a>
+<a href="https://amiralisalmani.github.io/Yumeji/#picnic"><img src="docs/pictures/picnic.webp" width="32%" alt="They have tea on a blanket, and the cat comes to see what there is to eat." title="The picnic"></a>
+<a href="https://amiralisalmani.github.io/Yumeji/#hug"><img src="docs/pictures/hug.webp" width="32%" alt="They turn to each other, and she disappears in his arms." title="A hug"></a>
+<a href="https://amiralisalmani.github.io/Yumeji/#nap"><img src="docs/pictures/nap.webp" width="32%" alt="He reads to her until she falls asleep in his lap." title="The nap"></a>
+<a href="https://amiralisalmani.github.io/Yumeji/#join"><img src="docs/pictures/join.webp" width="32%" alt="He waits by the lake. She comes along the path, waves, and takes his hand." title="There she is"></a>
+<a href="https://amiralisalmani.github.io/Yumeji/#leaf"><img src="docs/pictures/leaf.webp" width="32%" alt="Wren holds an autumn leaf against the sun." title="The leaf"></a>
+<a href="https://amiralisalmani.github.io/Yumeji/#train"><img src="docs/pictures/train.webp" width="32%" alt="A small train passes on the far shore, and its steam hangs in the air." title="The little train"></a>
+<a href="https://amiralisalmani.github.io/Yumeji/#snowman"><img src="docs/pictures/snowman.webp" width="32%" alt="They build a snowman, and it gets his scarf." title="The snowman"></a>
+<a href="https://amiralisalmani.github.io/Yumeji/#lantern"><img src="docs/pictures/lantern.webp" width="32%" alt="He hangs a lantern on the branch, she spreads the cloth, and they sit down in the falling snow." title="Tea by the lantern"></a>
 </p>
 
 ## Take the valley home
@@ -69,11 +68,43 @@ It is light, too: about 4% of the graphics chip while you read and 7 to 10% whil
 
 And when you need to concentrate, `yumeji focus` makes the picture fainter, `yumeji quiet` asks everybody to stay at home, and `yumeji calm` leaves only your words.
 
+## How does a lake fit into a terminal?
+
+![One terminal window. On the left there are words, clouds, a mountain and a lake. Towards the right the valley falls apart into small points, and behind it a carpet of coloured numbers appears.](docs/pictures/numbers.webp)
+
+This is one and the same window. On the left you see it as always. On the right the painting has been moved aside, and underneath lies what Ghostty really gets: a carpet of numbers. Somewhere in it Rowan is braiding Wren's hair.
+
+Ghostty can show a picture behind your words, and it lets a small program on the graphics chip, a shader, paint over the window. That is enough for a whole valley. The carpet is the picture, and it holds everything that will happen in the next minutes: who comes along the path, when the wind rises, where every cloud is. The shader reads the numbers and paints the valley from them, 30 times a second. And a small helper in Python knows the hour and the season and decides what happens next. When it is time for a new carpet, it waits until your hands rest for a moment.
+
+There is no video in it and no browser. The whole valley, with its four seasons and everything the two of them can do, takes up 13&nbsp;MB.
+
+<details>
+<summary><b>Build a valley of your own</b></summary>
+<br>
+
+Everything is open. Fork it, change whatever you like and run `bash install.sh` in your copy: it installs exactly what lies there. `python3 tests/try.py` checks in a throwaway home folder that everything goes in, works, and comes out again.
+
+| What you want to change | Where it is |
+| --- | --- |
+| What the two of them do, and when | `yumeji/valley.py`, the director |
+| What passes by, from cranes to fireworks | `yumeji/guests.py` |
+| The light and the colours of every hour | `yumeji/light.py` |
+| The clouds | `yumeji/clouds.py` |
+| The painting: water, wind, grass and snow | `yumeji/paint/`, the shaders: one for every season (0 is spring) and every kind of visitor |
+| How the numbers lie in the carpet | `yumeji/book.py` and `yumeji/layout.py` |
+| When a new one is laid out | `yumeji/keeper.py`, the helper |
+| The words, and what the valley answers | `yumeji/words.py` |
+| Where updates come from | `install.sh` and `yumeji/news.py` |
+
+Every one of these files begins with a few lines that say what it does.
+
+</details>
+
 ## All the words
 
 You can go through a whole year without them. But it is nice to know that they are there. `yumeji` alone shows them all.
 
-| | |
+| What | The word behind `yumeji` |
 | --- | --- |
 | The two | `home` `back` `lantern` `hug` `lean` `nest` `nap` `read` `picnic` `cat` `coat` `braid` `stones` `snowman` `join` `part` |
 | Wren alone | `sketch` `clouds` `leaf` |
@@ -113,9 +144,15 @@ curl -fsSL https://raw.githubusercontent.com/AmirAliSalmani/Yumeji/main/install.
 
 </details>
 
-## Still young
+## Say hello
 
-This is the first version. It was tested by hand on one laptop with Intel graphics, Ubuntu 26.04 and GNOME, with Ghostty 1.3 and 1.4 and bash. If something looks wrong on your computer, please [open an issue](https://github.com/AmirAliSalmani/Yumeji/issues) and say which graphics chip you have. You help everybody who comes after you.
+This is the first version, and so far it has been tested by hand on one laptop only: Intel graphics, Ubuntu 26.04 and GNOME, with Ghostty 1.3 and 1.4 and bash. Every other computer is an adventure, and every word from you helps.
+
+- **[You have a wish](https://github.com/AmirAliSalmani/Yumeji/issues/new?template=wish.yml)**: tell the valley what you would love to see in it.
+- **[Something looks wrong](https://github.com/AmirAliSalmani/Yumeji/issues/new?template=fault.yml)**: say so, and you help everybody who comes after you.
+- **[You made something](https://github.com/AmirAliSalmani/Yumeji/issues/new?template=made.yml)**: a story, a drawing, a video, a valley of your own. Please show it!
+
+For everything else you find AmirAli on [LinkedIn](https://www.linkedin.com/in/amirali-salmani).
 
 ## Who made it
 

@@ -1,0 +1,37 @@
+name: Something looks wrong
+description: The valley is dark, slow, broken or not there at all
+labels: ["bug"]
+body:
+  - type: textarea
+    id: see
+    attributes:
+      label: What do you see?
+      description: A picture says the most. You can drag it into this field.
+    validations:
+      required: true
+  - type: input
+    id: chip
+    attributes:
+      label: Your graphics chip
+      description: Your system settings name it, mostly under "About".
+      placeholder: Intel Iris Xe, AMD Radeon 780M, NVIDIA RTX 3060 ...
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Your Linux and your desktop
+      placeholder: Fedora with KDE Plasma
+    validations:
+      required: true
+  - type: input
+    id: ghostty
+    attributes:
+      label: Your version of Ghostty
+      description: The first line of "ghostty +version"
+  - type: textarea
+    id: notes
+    attributes:
+      label: What the helper has written down
+      description: If something went wrong in the helper, "cat $XDG_RUNTIME_DIR/yumeji/trouble" shows it. The name of your home folder can be in there, so look through it first. No such file is good news, then leave this empty.
+      render: text

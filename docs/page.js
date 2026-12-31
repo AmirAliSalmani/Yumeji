@@ -128,7 +128,7 @@ $('#copy').addEventListener('click', async () => { try { await navigator.clipboa
 new IntersectionObserver(L => { seen = L[0].isIntersecting; }).observe(stage);
 
 function fail() {      // no live painting in this browser: then a film of it
-  root.classList.add('film'); stage.innerHTML = '<img src="pictures/film.webp" alt="Fireworks over a snowy valley with a lake and a watermill">'; put('#title', 'A film of the valley'); put('#line', 'It cannot be painted live here right now.');
+  root.classList.add('film'); stage.innerHTML = '<img src="pictures/film.webp" alt="A year goes by behind the words in a terminal: a lake, a watermill and two people under a tree">'; put('#title', 'A film of the valley'); put('#line', 'It cannot be painted live here right now.');
 }
 if (!gl || !window.DecompressionStream) fail(); else {
   view.addEventListener('webglcontextlost', () => { run = false; told = Infinity; put('#title', 'The picture has stopped'); put('#line', 'Please reload the page.'); }); letters();
