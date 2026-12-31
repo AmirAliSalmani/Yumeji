@@ -74,13 +74,14 @@ def look():
 
 
 def update():
+    from setup import fold
     try:
         tag, line = latest()
     except (OSError, ValueError, KeyError) as e:
-        sys.exit(f'I cannot reach GitHub right now ({e}). Nothing has changed.')
+        sys.exit(fold(f'I cannot reach GitHub right now ({e}). Nothing has changed.'))
     if number(tag) <= number(mine()):
         return print(f'{HEART}You have the newest Yumeji ({mine()}).')
-    print(f'{HEART}{title(tag, line)}')
+    print(fold(f'{HEART}{title(tag, line)}'))
     os.makedirs(NOTES, exist_ok=True)
     for old in os.listdir(NOTES):      # from a time when the net was cut off in the middle
         if old.startswith('new-'):
@@ -104,7 +105,7 @@ def update():
         setup = next(f'{new}/{x}/yumeji/setup.py' for x in os.listdir(new) if os.path.isfile(f'{new}/{x}/yumeji/setup.py'))
         return sys.exit(subprocess.run([sys.executable, '-IS', setup, 'install', '--version', tag.lstrip('v')]).returncode)
     except (OSError, EOFError, StopIteration, tarfile.TarError) as e:
-        sys.exit(f'\nThat did not work ({e}). The version you have stays as it is.')
+        sys.exit(fold(f'\nThat did not work ({e}). The version you have stays as it is.'))
     finally:
         shutil.rmtree(new, ignore_errors=True)
 

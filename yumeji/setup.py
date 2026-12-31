@@ -26,6 +26,21 @@ SHELL = '\n# >>> yumeji\nif [[ $- == *i* && ( ${TERM_PROGRAM:-} == ghostty || ${
 FISHY = '# yumeji: the valley behind your words. "yumeji undo" takes this file away again\nif status is-interactive; and test "$TERM_PROGRAM" = ghostty -o "$TERM" = xterm-ghostty; and test -r ~/.local/lib/yumeji/shell/yumeji.fish\n    source ~/.local/lib/yumeji/shell/yumeji.fish\nend\n'
 
 
+def fold(text):
+    """long sentences go on in the next line at a space, not in the middle of a word"""
+    wide, seen, out = shutil.get_terminal_size((100, 24)).columns, lambda x: len(re.sub(r'\x1b\[[0-9;]*m', '', x)), []
+    for line in text.split('\n'):
+        row = None
+        for word in line.split(' '):
+            if row and row.strip() and wide > 40 and seen(row) + 1 + seen(word) > wide:
+                out.append(row.rstrip())
+                row = '  ' + word
+            else:
+                row = word if row is None else row + ' ' + word
+        out.append(row.rstrip())
+    return '\n'.join(out)
+
+
 def tilde(path):
     return '~' + path[len(HOME):] if path.startswith(HOME + '/') else path
 
@@ -177,16 +192,16 @@ def install(version=None, with_helper=True):
     import words
     had, note = os.path.isfile(LIB + '/since'), notes()
     if os.path.exists(HOME + '/.local/lib/night-garden/keeper.py') and re.search('# >>> night-garden', read(settings()) or ''):
-        sys.exit('The forerunner of Yumeji, "night garden", is still in your terminal. Take it out first with: garden undo')
+        sys.exit(fold('The forerunner of Yumeji, "night garden", is still in your terminal. Take it out first with: garden undo'))
     if os.path.lexists(LINK) and os.path.realpath(LINK) != os.path.realpath(LIB + '/yumeji'):
-        sys.exit(f'{tilde(LINK)} is another program. I do not touch it and stop here.')
+        sys.exit(fold(f'{tilde(LINK)} is another program. I do not touch it and stop here.'))
     conf, own = settings(), words.own()
     files, opens = shells(own)
     if opens not in ('bash', 'zsh', 'fish'):
-        sys.exit(f'Yumeji can talk to bash, zsh and fish so far, but your Ghostty opens {opens}. I stop here, nothing has changed.')
+        sys.exit(fold(f'Yumeji can talk to bash, zsh and fish so far, but your Ghostty opens {opens}. I stop here, nothing has changed.'))
     for _, path in [('', conf), *files]:
         if os.path.exists(path) and not os.access(path, os.W_OK):
-            sys.exit(f'I may not write into {tilde(path)}. If another tool writes this file for you, Yumeji cannot be installed like this. Nothing has changed.')
+            sys.exit(fold(f'I may not write into {tilde(path)}. If another tool writes this file for you, Yumeji cannot be installed like this. Nothing has changed.'))
     checked = said('ghostty', '+validate-config')[0]
     # 1. the program, beside the old one if there is one
     new, old = LIB + '.new', LIB + '.old'
@@ -225,7 +240,7 @@ def install(version=None, with_helper=True):
         os.rename(old, LIB)
         shutil.rmtree(new, ignore_errors=True)
         start(windows)
-        sys.exit('The new Yumeji did not wake up here, so the old one is back in its place. Please tell me about it: https://github.com/AmirAliSalmani/Yumeji/issues')
+        sys.exit(fold('The new Yumeji did not wake up here, so the old one is back in its place. Please tell me about it: https://github.com/AmirAliSalmani/Yumeji/issues'))
     shutil.rmtree(old, ignore_errors=True)
     # 4. your choices, the command, the blocks
     from keeper import START
@@ -253,23 +268,23 @@ def install(version=None, with_helper=True):
     if checked == 0:      # your settings were fine before: are they still?
         code, text = said('ghostty', '+validate-config')
         if code:
-            print('Ghostty does not like the new settings, so I take everything back:\n' + text)
+            print(fold('Ghostty does not like the new settings, so I take everything back:\n' + text))
             undo()
             sys.exit(1)
     v = (read(LIB + '/VERSION') or '').strip()
     if had:
-        print(f'{HEART}Yumeji {v} is in your terminal.' + ('' if same else ' Close all Ghostty windows once, then open a new one.'))
+        print(fold(f'{HEART}Yumeji {v} is in your terminal.' + ('' if same else ' Close all Ghostty windows once, then open a new one.')))
     else:
-        print(f'{HEART}Yumeji {v} is in your terminal. {KEY}Close all Ghostty windows once, then open a new one.{PLAIN}\n\n  {KEY}yumeji{PLAIN}            shows all its words\n  {KEY}yumeji fireworks{PLAIN}  is a good first one\n  {KEY}yumeji undo{PLAIN}       brings back the terminal you had\n')
-        print(f'{SOFT}  Changed: {", ".join(tilde(p) for _, p in [("", conf), *files])}{PLAIN}')
+        print(fold(f'{HEART}Yumeji {v} is in your terminal. {KEY}Close all Ghostty windows once, then open a new one.{PLAIN}\n\n  {KEY}yumeji{PLAIN}            shows all its words\n  {KEY}yumeji fireworks{PLAIN}  is a good first one\n  {KEY}yumeji undo{PLAIN}       brings back the terminal you had\n'))
+        print(fold(f'{SOFT}  Changed: {", ".join(tilde(p) for _, p in [("", conf), *files])}{PLAIN}'))
     if lacks == 'compiler' and not had:
-        print(f'{SOFT}  There is no C compiler here, so one small helper was left out. Everything works without it, but the valley needs about twice as much of the graphics chip,\n  and windows opened with Ctrl+Shift+N start too small for it. If you want the helper: install gcc, then run this again.{PLAIN}')
+        print(fold(f'{SOFT}  There is no C compiler here, so one small helper was left out. Everything works without it, but the valley needs about twice as much of the graphics chip, and windows opened with Ctrl+Shift+N start too small for it. If you want the helper: install gcc, then run this again.{PLAIN}'))
 
 
 # ---- out
 def undo():
     if not os.path.isdir(LIB) and not blocks():
-        sys.exit('Yumeji is not installed here.')
+        sys.exit(fold('Yumeji is not installed here.'))
     note, rest = notes(), []
     stop()
     for path in blocks():
@@ -298,9 +313,9 @@ def undo():
     reload()
     for x in (LIB, LIB + '.old', LIB + '.new', RUN, NOTES):
         shutil.rmtree(x, ignore_errors=True)
-    print(f'{HEART}Yumeji is out of your terminal, and nothing of it is left. Close all Ghostty windows once, so that they get their old size.')
+    print(fold(f'{HEART}Yumeji is out of your terminal, and nothing of it is left. Close all Ghostty windows once, so that they get their old size.'))
     if rest:
-        print(f'{SOFT}  You have changed {" and ".join(rest)} yourself since then. Those changes stay.{PLAIN}')
+        print(fold(f'{SOFT}  You have changed {" and ".join(rest)} yourself since then. Those changes stay.{PLAIN}'))
 
 
 if __name__ == '__main__':

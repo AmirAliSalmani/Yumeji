@@ -58,8 +58,16 @@ main() {
   tag=v${version#v}
   if [ -z "$version" ]; then tag=$(curl -fsSLI -o /dev/null -w '%{url_effective}' "$PLACE/releases/latest") || stop "I cannot reach GitHub right now. Please try again later."; tag=${tag##*/}; fi
   tmp=$(mktemp -d); trap 'rm -rf "${tmp:?}"' EXIT; trap 'exit 1' INT TERM
-  echo "Fetching Yumeji ${tag#v} …"
-  curl -fL --progress-bar "$PLACE/archive/refs/tags/$tag.tar.gz" -o "$tmp/yumeji.tar.gz" || stop "That did not work. Nothing has changed on your computer."
+  : > "$tmp/yumeji.tar.gz"
+  curl -fsSL "$PLACE/archive/refs/tags/$tag.tar.gz" -o "$tmp/yumeji.tar.gz" & fetch=$!
+  while :; do      # how much has arrived already
+    n=$(($(wc -c < "$tmp/yumeji.tar.gz") / 100000))
+    if [ -t 1 ]; then printf '\rFetching Yumeji %s … %s MB' "${tag#v}" "$((n / 10)).$((n % 10))"; fi
+    kill -0 "$fetch" 2> /dev/null || break
+    sleep .2
+  done
+  echo
+  wait "$fetch" || stop "That did not work. Nothing has changed on your computer."
   mkdir "$tmp/in"; tar -xzf "$tmp/yumeji.tar.gz" -C "$tmp/in" --strip-components=1 || stop "The file did not arrive in one piece. Please try again."
   "$py" -IS "$tmp/in/yumeji/setup.py" install --version "${tag#v}" $options
 }
