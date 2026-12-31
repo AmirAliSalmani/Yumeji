@@ -183,6 +183,6 @@ Please send it over the network that stands above the address, so that it finds 
 
 Yumeji is an idea by [AmirAli Salmani](https://github.com/AmirAliSalmani)
 
-The licence is [MIT](LICENSE), so you can use, change and share it. If you build something on it, please mention AmirAli Salmani and link here. Stories, fan art and videos are welcome. Please mention Yumeji and link back here.
+The licence is [MIT](LICENSE), so you can use, change and share it. If you build something on it, please mention [AmirAli Salmani](https://github.com/AmirAliSalmani) and link here. Stories, fan art and videos are welcome. Please mention Yumeji and link back here.
 
 And if you like it here, leave a star. The night over the lake always has room for one more.
