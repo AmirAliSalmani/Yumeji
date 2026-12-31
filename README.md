@@ -79,7 +79,7 @@ curl -fsSL https://raw.githubusercontent.com/AmirAliSalmani/Yumeji/main/install.
 
 ## Still young
 
-This is the first version. It was tested by hand on one laptop with Intel graphics, Ubuntu 26.04 and GNOME, with Ghostty 1.3 and 1.4 and bash. [An automatic test](.github/workflows/try.yml) installs, uses, updates and removes it on six Linux systems with bash, zsh and fish, but it cannot see the picture. If something looks wrong on your computer, please [open an issue](https://github.com/AmirAliSalmani/Yumeji/issues) and say which graphics chip you have.
+This is the first version. It was tested by hand on one laptop with Intel graphics, Ubuntu 26.04 and GNOME, with Ghostty 1.3 and 1.4 and bash. If something looks wrong on your computer, please [open an issue](https://github.com/AmirAliSalmani/Yumeji/issues) and say which graphics chip you have.
 
 ## Who made it
 
