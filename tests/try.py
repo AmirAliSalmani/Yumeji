@@ -199,5 +199,16 @@ try:
 finally:
     subprocess.run(['pkill', '-f', home + '/.local/lib/yumeji/keeper.py']) if shutil.which('pkill') else None
     shutil.rmtree(base, ignore_errors=True)
+
+
+def coins(name):      # the addresses for a coin in the lake
+    path = os.path.join(TOP, name)
+    text = open(path, encoding='utf-8').read() if os.path.exists(path) else ''
+    return re.findall(r'(?<![\w/+])(?:bc1[a-z0-9]{39}|0x[0-9A-Fa-f]{40}|[1-9A-HJ-NP-Za-km-z]{43,44})(?![\w/+=])', text)
+
+
+if os.path.exists(os.path.join(TOP, 'docs/index.html')):
+    here, there = coins('README.md'), coins('docs/index.html')
+    check('front page and web page name the same addresses for a coin', here == there, f'README.md: {here}\ndocs/index.html: {there}')
 print('everything is fine' if not bad else f'{bad} things are not right')
 sys.exit(bad > 0)

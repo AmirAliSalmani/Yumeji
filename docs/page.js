@@ -124,11 +124,11 @@ $('#next').addEventListener('click', () => { run = true; begin(follow()); }); $(
 form.addEventListener('pointerenter', () => pack('sky').catch(() => {}), { once: true }); form.addEventListener('submit', e => e.preventDefault()); slider.addEventListener('input', () => { if (now) pick(now.s, +slider.value); });
 slider.addEventListener('keydown', e => { const d = { ArrowLeft: -240, ArrowDown: -240, ArrowRight: 240, ArrowUp: 240, PageDown: -1800, PageUp: 1800 }[e.key]; if (d) { e.preventDefault(); slider.value = +slider.value + d; slider.dispatchEvent(new Event('input')); } });
 form.addEventListener('change', e => { if (e.target !== slider && now) pick(+form.s.value, now.at); }); addEventListener('hashchange', () => { const id = location.hash.slice(1); if (id in scenes) call(id); });
-$('#copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('#get').textContent); put('#copy', 'Copied'); } catch { getSelection().selectAllChildren($('#get')); put('#copy', 'Ctrl+C'); } setTimeout(() => put('#copy', 'Copy'), 2000); });
+for (const b of document.querySelectorAll('.line button')) b.addEventListener('click', async () => { const c = b.previousElementSibling; try { await navigator.clipboard.writeText(c.textContent); b.textContent = 'Copied'; } catch { getSelection().selectAllChildren(c); b.textContent = 'Ctrl+C'; } setTimeout(() => { b.textContent = 'Copy'; }, 2000); });
 new IntersectionObserver(L => { seen = L[0].isIntersecting; }).observe(stage);
 
 function fail() {      // no live painting in this browser: then a film of it
-  root.classList.add('film'); stage.innerHTML = '<img src="pictures/film.webp" alt="A year goes by behind the words in a terminal: a lake, a watermill and two people under a tree">'; put('#title', 'A film of the valley'); put('#line', 'It cannot be painted live here right now.');
+  root.classList.add('film'); stage.removeAttribute('role'); stage.removeAttribute('aria-label'); stage.innerHTML = '<picture><source srcset="pictures/film-dark.avif" type="image/avif"><img src="pictures/film.webp" alt="A year goes by behind the words in a terminal: a lake, a watermill and two people under a tree"></picture>'; put('#title', 'A film of the valley'); put('#line', 'It cannot be painted live here right now.');
 }
 if (!gl || !window.DecompressionStream) fail(); else {
   view.addEventListener('webglcontextlost', () => { run = false; told = Infinity; put('#title', 'The picture has stopped'); put('#line', 'Please reload the page.'); }); letters();

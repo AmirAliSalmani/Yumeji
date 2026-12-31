@@ -1,4 +1,4 @@
-<a href="https://amiralisalmani.github.io/Yumeji/"><img src="docs/pictures/welcome.webp" width="100%" alt="Yumeji. One valley and its whole year in a single picture: a summer day, an autumn evening, a winter night with golden fireworks, and a spring morning on which he braids her hair under the cherry tree, with the cat beside them."></a>
+<a href="https://amiralisalmani.github.io/Yumeji/"><picture><source type="image/avif" srcset="docs/pictures/welcome.avif"><img src="docs/pictures/welcome.webp" width="100%" alt="Yumeji. One valley and its whole year in a single picture: a summer day, an autumn evening, a winter night with golden fireworks, and a spring morning on which he braids her hair under the cherry tree, with the cat beside them."></picture></a>
 
 # Welcome to the valley
 
@@ -10,7 +10,7 @@ Now imagine there is a lake behind your words. The old mill turns, smoke rises f
 
 The whole valley is open in your browser. For a visit you don't have to install anything. And if you want to stay, [one line takes it home](#take-the-valley-home).
 
-![A terminal window with a lake behind its words. While somebody works in it, the year goes by: in spring he braids her hair under the cherry tree, in summer they skip stones, in autumn he puts his coat around her shoulders, and in winter they have tea by the light of a lantern while golden fireworks open over the lake.](docs/pictures/film.webp)
+<a href="https://amiralisalmani.github.io/Yumeji/"><picture><source media="(prefers-color-scheme: dark)" type="image/avif" srcset="docs/pictures/film-dark.avif"><source type="image/avif" srcset="docs/pictures/film.avif"><img src="docs/pictures/film.webp" width="100%" alt="A terminal window with a lake behind its words. While somebody works in it, the year goes by: in spring he braids her hair under the cherry tree, in summer they skip stones, in autumn he puts his coat around her shoulders, and in winter they have tea by the light of a lantern while golden fireworks open over the lake."></picture></a>
 
 This is a whole year in half a minute. For the film they hurried a little. In your terminal every season stays as long as it does outside your window.
 
@@ -153,6 +153,30 @@ This is the first version, and so far it has been tested by hand on one laptop o
 - **[You made something](https://github.com/AmirAliSalmani/Yumeji/issues/new?template=made.yml)**: a story, a drawing, a video, a valley of your own. Please show it!
 
 For everything else you find AmirAli on [LinkedIn](https://www.linkedin.com/in/amirali-salmani).
+
+## A coin in the lake
+
+Yumeji is free. But if the valley has kept you company through a long night, and you would like to say thank you, you can throw a coin into the lake. It goes straight to AmirAli, and it keeps the lantern burning.
+
+**Bitcoin** (BTC)
+
+```text
+bc1qe9qnq9698s7cggklgqanyv5a3xml256w3g0pef
+```
+
+**Ethereum or Base** (ETH, USDC)
+
+```text
+0x64475C699D74E45ADcbAf305a20E393bee321160
+```
+
+**Solana** (SOL, USDC)
+
+```text
+ARtjYNsvfcZAtjVug4B9FcEXNau3jYX1fwRBgMdZus92
+```
+
+Please send it over the network that stands above the address, so that it finds its way to the lake.
 
 ## Who made it
 
