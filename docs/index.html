@@ -88,7 +88,10 @@ for (const n of ['paint', ...location.hash.length > 2 ? [] : NEWYEAR ? ['season-
   summary { cursor: pointer; font-weight: 800; width: fit-content; } details { margin-top: 20px; } details p { margin: 10px 0; }
   table { border-collapse: collapse; } td, th { padding: 6px 22px 6px 0; text-align: left; font-weight: 400; vertical-align: top; } th { color: var(--soft); white-space: nowrap; } td code { white-space: normal; overflow-wrap: anywhere; }
   .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 72px; } .facts h3 { font-size: 18px; margin-bottom: 4px; }
-  .coins h3 { font-size: 18px; margin: 20px 0 8px; } .coins span { font-weight: 400; color: var(--soft); } .coins .line { margin: 0; } .coins + p { margin-top: 20px; } @media (max-width: 820px) { .coins .line code { padding-inline: 12px; font-size: 13px; } }
+  .coins { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 96px; } .coins > div { position: relative; min-width: 0; } .coins img { display: block; } .cat { position: absolute; left: 76px; bottom: 100%; image-rendering: pixelated; }
+  .coins h3 { font-size: 18px; margin: 14px 0 8px; } .coins span { font-weight: 400; color: var(--soft); } .coins .line { margin: 0; flex-wrap: wrap; } .coins .line code { padding-inline: 12px; font-size: 13px; white-space: normal; overflow-wrap: anywhere; } .coins + p { margin-top: 28px; }
+  @media (max-width: 960px) { .coins span { display: block; } }
+  @media (max-width: 820px) { .coins { grid-template-columns: minmax(0, 1fr); margin-top: 0; } .coins img { display: none; } .coins span { display: inline; } }      /* a phone cannot scan itself */
   footer { margin: 72px 0 40px; color: var(--soft); } footer p + p { margin-top: 6px; }
 
   .tight .window { border-radius: 0; margin-inline: calc(-1 * var(--pad)); }      /* a narrow window: the picture from edge to edge */
@@ -234,12 +237,15 @@ for (const n of ['paint', ...location.hash.length > 2 ? [] : NEWYEAR ? ['season-
     <h2>A coin in the lake</h2>
     <p>Yumeji is free. But if the valley has kept you company through a long night, and you would like to say thank you, you can throw a coin into the lake. It goes straight to AmirAli, and it keeps the lantern burning.</p>
     <div class="coins">
-      <h3>Bitcoin <span>(BTC)</span></h3>
-      <div class="line"><code>bc1qe9qnq9698s7cggklgqanyv5a3xml256w3g0pef</code><button type="button">Copy</button></div>
-      <h3>Ethereum or Base <span>(ETH, USDC)</span></h3>
-      <div class="line"><code>0x64475C699D74E45ADcbAf305a20E393bee321160</code><button type="button">Copy</button></div>
-      <h3>Solana <span>(SOL, USDC)</span></h3>
-      <div class="line"><code>ARtjYNsvfcZAtjVug4B9FcEXNau3jYX1fwRBgMdZus92</code><button type="button">Copy</button></div>
+      <div><img class="code" src="coins/bitcoin.svg" width="164" height="164" alt="The same address as a code for your phone" loading="lazy">
+        <h3>Bitcoin <span>(BTC)</span></h3>
+        <div class="line"><code>bc1qe9qnq9698s7cggklgqanyv5a3xml256w3g0pef</code><button type="button">Copy</button></div></div>
+      <div><img class="cat" src="coins/cat.png" width="64" height="76" alt="" loading="lazy"><img class="code" src="coins/ethereum.svg" width="164" height="164" alt="The same address as a code for your phone" loading="lazy">
+        <h3>Ethereum or Base <span>(ETH, USDC)</span></h3>
+        <div class="line"><code>0x64475C699D74E45ADcbAf305a20E393bee321160</code><button type="button">Copy</button></div></div>
+      <div><img class="code" src="coins/solana.svg" width="164" height="164" alt="The same address as a code for your phone" loading="lazy">
+        <h3>Solana <span>(SOL, USDC)</span></h3>
+        <div class="line"><code>ARtjYNsvfcZAtjVug4B9FcEXNau3jYX1fwRBgMdZus92</code><button type="button">Copy</button></div></div>
     </div>
     <p>Please send it over the network that stands above the address, so that it finds its way to the lake.</p>
   </section>

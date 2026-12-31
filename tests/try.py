@@ -210,5 +210,8 @@ def coins(name):      # the addresses for a coin in the lake
 if os.path.exists(os.path.join(TOP, 'docs/index.html')):
     here, there = coins('README.md'), coins('docs/index.html')
     check('front page and web page name the same addresses for a coin', here == there, f'README.md: {here}\ndocs/index.html: {there}')
+    import codes
+    other = codes.wrong(TOP, here)
+    check('and the codes to scan say exactly these addresses', len(here) == 3 and not other, other)
 print('everything is fine' if not bad else f'{bad} things are not right')
 sys.exit(bad > 0)

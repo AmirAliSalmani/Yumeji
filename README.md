@@ -158,6 +158,8 @@ For everything else you find AmirAli on [LinkedIn](https://www.linkedin.com/in/a
 
 Yumeji is free. But if the valley has kept you company through a long night, and you would like to say thank you, you can throw a coin into the lake. It goes straight to AmirAli, and it keeps the lantern burning.
 
+<p align="center"><img src="docs/pictures/coins.png" width="596" alt="Three codes to scan with your phone: Bitcoin, Ethereum or Base, and Solana. The ginger cat sits on the middle one and keeps watch."></p>
+
 **Bitcoin** (BTC)
 
 ```text
