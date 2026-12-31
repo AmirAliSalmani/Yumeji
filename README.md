@@ -152,7 +152,6 @@ This is the first version, and so far it has been tested by hand on one laptop o
 - **[Something looks wrong](https://github.com/AmirAliSalmani/Yumeji/issues/new?template=fault.yml)**: say so, and you help everybody who comes after you.
 - **[You made something](https://github.com/AmirAliSalmani/Yumeji/issues/new?template=made.yml)**: a story, a drawing, a video, a valley of your own. Please show it!
 
-For everything else you find AmirAli on [LinkedIn](https://www.linkedin.com/in/amirali-salmani).
 
 ## A coin in the lake
 
