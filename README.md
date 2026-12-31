@@ -83,6 +83,6 @@ This is the first version. It was tested by hand on one laptop with Intel graphi
 
 ## Who made it
 
-Yumeji is an idea by [AmirAli Salmani](https://github.com/AmirAliSalmani), who said what it should be and what had to go. Claude, an AI by Anthropic, wrote the code and drew the pictures.
+Yumeji is an idea by [AmirAli Salmani](https://github.com/AmirAliSalmani)
 
 The licence is [MIT](LICENSE), so you can use, change and share it. If you build something on it, please mention AmirAli Salmani and link here. Stories, fan art and videos are welcome. Please mention Yumeji and link back here.
