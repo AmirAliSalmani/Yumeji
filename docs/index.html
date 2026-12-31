@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yumeji: a living pixel art valley in your terminal</title>
+<meta name="description" content="A lake, a watermill, two people and their cat, behind the words in your terminal. They have their own days, seasons and weather. Free, for Ghostty on Linux. Watch it here.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Yumeji">
+<meta property="og:description" content="A living pixel art valley behind the words in your terminal. Watch it in your browser.">
+<meta property="og:url" content="https://amiralisalmani.github.io/Yumeji/">
+<meta property="og:image" content="https://amiralisalmani.github.io/Yumeji/card.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fireworks over a snowy pixel art lake. A couple and their cat watch from the shore, beside a watermill with one lit window.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1c1523">
+<link rel="icon" href="icon.png">
+<script>const TODAY = new Date(), NEWYEAR = TODAY.getMonth() === 11 && TODAY.getDate() > 24 || TODAY.getMonth() === 0 && TODAY.getDate() < 8; if (NEWYEAR) document.documentElement.classList.add('newyear');      // around New Year the page begins with the fireworks</script>
+<style>
+  :root { --ground: #1c1523; --raised: #2a2033; --line: #45374f; --text: #f7e9e2; --soft: #b9a8b8; --mark: #ff8f7d; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--text); font: 16px/1.5 Nunito, "Ubuntu Sans", system-ui, sans-serif; }
+  main { --pad: 24px; max-width: 1216px; margin: 0 auto; padding: 7px var(--pad) 48px; }
+  header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 18px; margin-bottom: 6px; }
+  h1 { font-size: 21px; line-height: 1.3; margin: 0; font-weight: 700; text-wrap: balance; }
+  h2 { font-size: 18px; line-height: 1.3; margin: 0; font-weight: 700; }
+  p { margin: 0; max-width: 68ch; }
+  .lead { color: var(--soft); max-width: none; }
+  .rows { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin: 10px 0 0; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .set { display: inline-flex; flex-wrap: wrap; background: var(--raised); border-radius: 10px; padding: 3px; }
+  .set label { position: relative; padding: 6px 13px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+  .set input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+  .set label:has(:checked) { background: var(--mark); color: #2b1418; font-weight: 700; }
+  .set label:has(:focus-visible), button:focus-visible, .time:has(:focus-visible) { outline: 2px solid var(--text); outline-offset: 2px; }
+  .set label:not(:has(:checked)):hover, .rows button:hover { background: var(--line); }
+  button { font: inherit; color: inherit; background: var(--raised); border: 1px solid var(--line); border-radius: 10px; padding: 7px 15px; cursor: pointer; white-space: nowrap; }
+  button[aria-pressed=true] { background: var(--line); border-color: var(--mark); }
+  .group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-right: 14px; } .group span { color: var(--soft); }
+  #next { margin-left: auto; }
+  @media (max-width: 480px) { .group:has(#sketch) { display: contents; } }
+  .frame { position: relative; width: fit-content; max-width: 100%; scroll-margin-top: 44px; }
+  .tight .frame { width: auto; max-width: none; margin-inline: calc(-1 * var(--pad)); } .tight .roll { border-radius: 0; }      /* a narrow window: the picture from edge to edge */
+  .roll { overflow-x: auto; border-radius: 12px; scrollbar-color: var(--line) transparent; }
+  .stage { position: relative; background: #2d5f9c url("draws.webp") 0 0 / 100% 100%; image-rendering: pixelated; }
+  .newyear .stage { background-color: #1a1838; background-image: url("fireworks.webp"); }
+  .stage:not(.on) canvas { visibility: hidden; }
+  .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; display: block; }
+  #before { pointer-events: none; opacity: 0; }
+  .tag { position: absolute; left: 12px; top: 12px; max-width: calc(100% - 24px); padding: 3px 11px; border-radius: 8px; background: #1c1523d9; font-size: 15px; pointer-events: none; }
+  .tag:empty { display: none; }
+  .time { --strip: 28px; position: relative; margin-top: 10px; border-radius: 7px; }
+  .time img { display: block; width: 100%; height: var(--strip); border-radius: 7px; image-rendering: pixelated; }
+  .time input { position: absolute; left: -5px; top: -5px; width: calc(100% + 10px); height: calc(var(--strip) + 10px); margin: 0; background: none; appearance: none; -webkit-appearance: none; cursor: pointer; outline: 0; }
+  .time input::-webkit-slider-runnable-track { height: calc(var(--strip) + 10px); background: none; }
+  .time input::-webkit-slider-thumb { -webkit-appearance: none; width: 10px; height: calc(var(--strip) + 10px); border: 2px solid var(--ground); border-radius: 5px; background: var(--text); }
+  .time input::-moz-range-track { height: calc(var(--strip) + 10px); background: none; }
+  .time input::-moz-range-thumb { box-sizing: border-box; width: 10px; height: calc(var(--strip) + 10px); border: 2px solid var(--ground); border-radius: 5px; background: var(--text); }
+  .hours { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 6px; color: var(--soft); font-size: 14px; line-height: 1.15; text-align: center; }
+  a { color: var(--mark); text-underline-offset: 3px; } a:hover { color: var(--text); }
+  header a { margin-left: auto; }
+  section { margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--line); }
+  section h2 { margin-bottom: 12px; } section h3 { font-size: 16px; margin: 20px 0 8px; }
+  .line { display: flex; gap: 10px; align-items: stretch; margin-bottom: 12px; }
+  .line code { flex: 1; min-width: 0; padding: 10px 14px; border-radius: 10px; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; user-select: all; }
+  table { border-collapse: collapse; } td, th { padding: 5px 18px 5px 0; text-align: left; font-weight: 400; vertical-align: top; } th { color: var(--soft); white-space: nowrap; } td code { white-space: normal; overflow-wrap: anywhere; }
+  .list { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 44px; align-items: start; }
+  .list button { background: none; border: 0; border-radius: 4px; padding: 0; font-weight: 700; color: var(--mark); text-align: left; white-space: normal; }
+  .list button::before { content: ""; display: inline-block; margin-right: 8px; border-left: 9px solid; border-block: 6px solid transparent; }
+  .list button:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .soft, footer { color: var(--soft); } footer { margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--line); } footer p + p { margin-top: 6px; }
+  code { font: .92em "Ubuntu Sans Mono", ui-monospace, monospace; background: var(--raised); padding: 1px 6px; border-radius: 5px; white-space: nowrap; }
+  @media (max-width: 760px) {
+    main { --pad: 12px; padding-bottom: 32px; } h1 { font-size: 20px; } header { margin-bottom: 8px; } header .lead { order: 1; width: 100%; } .lead, section, footer { font-size: 15px; }
+    .rows { gap: 8px; font-size: 15px; } .set label { padding: 4px 9px; } .rows button { padding: 5px 12px; } .list { gap: 14px 28px; } .tag { font-size: 14px; } tr, th, td { display: block; padding: 0; } tr { margin-bottom: 10px; }
+  }
+  @media (max-width: 620px) { .list { grid-template-columns: 1fr; } }
+</style>
+<main>
+  <header><h1>Yumeji</h1><p class="lead">A living pixel art valley behind the words in your terminal.</p><a href="https://github.com/AmirAliSalmani/Yumeji">GitHub</a></header>
+  <div class="frame" role="group" aria-label="The moving picture of the valley"><div class="roll"><div class="stage"><canvas id="now" width="584" height="362"></canvas><canvas id="before" width="584" height="362"></canvas></div></div><p class="tag" id="said" aria-live="polite">The valley is on its way…</p></div>
+  <form>
+    <div class="time"><img id="strip" alt="" width="584" height="14"><input type="range" id="when" min="0" max="14399" step="1" aria-label="A day in the valley"></div>
+    <div class="hours" aria-hidden="true"><span>Morning</span><span>Day</span><span>Evening</span><span>Night</span></div>
+    <div class="rows">
+      <div class="group" role="group" aria-labelledby="g-wren"><span id="g-wren">Wren alone</span><button type="button" id="sketch">She draws</button><button type="button" id="clouds">Cloud watching</button><button type="button" id="leaf">The leaf</button></div>
+      <button type="button" id="next" hidden>Next part</button>
+    </div>
+    <div class="rows">
+      <div class="group" role="group" aria-labelledby="g-both"><span id="g-both">Both</span><button type="button" id="fire">Fireworks</button><button type="button" id="home">Walk home</button><button type="button" id="evening">Lantern evening</button></div>
+      <div class="group" role="group" aria-labelledby="g-sky"><span id="g-sky">Weather</span><button type="button" id="wind">Wind</button><button type="button" id="rain">Rain</button><button type="button" id="bow">Rainbow</button></div>
+    </div>
+    <div class="rows">
+      <fieldset><legend>Season</legend><div class="set">
+        <label><input type="radio" name="s" value="0" checked>Spring</label><label><input type="radio" name="s" value="1">Summer</label><label><input type="radio" name="s" value="2">Autumn</label><label><input type="radio" name="s" value="3">Winter</label></div></fieldset>
+      <button type="button" id="play">Play the day</button>
+    </div>
+  </form>
+  <section>
+    <h2>Put it in your terminal</h2>
+    <div class="line"><code id="get">curl -fsSL https://raw.githubusercontent.com/AmirAliSalmani/Yumeji/main/install.sh | bash</code><button type="button" id="copy">Copy</button></div>
+    <p>Then close all Ghostty windows once and open a new one. <code>yumeji</code> shows all its words, <code>yumeji update</code> gets the newest version, and <code>yumeji undo</code> brings back the terminal you had. It needs Linux and the terminal Ghostty, version 1.3 or newer.</p>
+    <h3>You don’t have Ghostty yet?</h3>
+    <p>It is a free and very fast terminal. This is how you get it:</p>
+    <table>
+      <tr><th>Ubuntu 26.04</th><td><code>sudo apt install ghostty</code></td></tr>
+      <tr><th>Older Ubuntu, Mint, Debian</th><td>the package from <a href="https://github.com/mkasberg/ghostty-ubuntu">mkasberg/ghostty-ubuntu</a></td></tr>
+      <tr><th>Arch</th><td><code>sudo pacman -S ghostty</code></td></tr>
+      <tr><th>Fedora</th><td><code>sudo dnf copr enable scottames/ghostty</code>, then <code>sudo dnf install ghostty</code></td></tr>
+      <tr><th>openSUSE</th><td><code>sudo zypper install ghostty</code></td></tr>
+      <tr><th>Any other Linux</th><td>the ready-made file from <a href="https://github.com/pkgforge-dev/ghostty-appimage/releases">ghostty-appimage</a>, saved as <code>~/.local/bin/ghostty</code> and made executable. More ways are on <a href="https://ghostty.org/download">ghostty.org</a>.</td></tr>
+      <tr><th>Mac, Windows</th><td>Yumeji doesn’t run there yet. The valley on this page is all yours.</td></tr>
+    </table>
+  </section>
+  <section>
+    <h2>What happens there</h2>
+    <div class="list">
+      <div><button type="button" data-show="fire">New Year’s Eve</button><p>Fireworks over the far shore, and the lake shows it all again. They come out of the mill to see it. <code>yumeji fireworks</code></p></div>
+      <div><button type="button" data-show="evening">Evening by the lantern</button><p>He hangs the lantern on the low branch, she spreads the blanket, and there is tea. <code>yumeji lantern</code></p></div>
+      <div><button type="button" data-show="sketch">She draws</button><p>Wren draws the mill, until the cat lies down on the paper. <code>yumeji sketch</code></p></div>
+      <div><button type="button" data-show="clouds">Cloud watching</button><p>She lies in the grass, follows a cloud with her finger and blows on a dandelion. <code>yumeji clouds</code></p></div>
+      <div><button type="button" data-show="leaf">The leaf</button><p>A leaf dances down, and she holds it against the low sun until it glows. <code>yumeji leaf</code></p></div>
+      <div><button type="button" data-show="rain">Rain</button><p>Dark clouds climb over the mountain. In the terminal he opens an umbrella, and afterwards there may be a rainbow. <code>yumeji rain</code></p></div>
+      <div><b>And much more</b><p>Rowan and Wren live in the watermill. They read, nap, have a picnic, skip stones and build a snowman. They come and go on their own, or when you call them.</p></div>
+      <div><b>It leaves your work alone</b><p>Nothing in the valley reacts to what you type or run. Your words stay sharp, and copying, tabs and splits work as before.</p></div>
+    </div>
+  </section>
+  <section>
+    <h2>Good to know</h2>
+    <div class="list">
+      <div><b>The name</b><p>Yumeji (yoo-MEH-jee) is Japanese, <span lang="ja">夢路</span>: the path you walk on in your dreams.</p></div>
+      <div><b>What it costs</b><p>On a laptop with Intel graphics about 4% of the graphics chip while you read, and 7 to 10% while you type.</p></div>
+      <div><b>New versions</b><p>Once a week Yumeji asks GitHub whether there is a newer version, and tells you once. It never updates by itself, and it sends nothing about you. <code>yumeji news off</code> stops the weekly look.</p></div>
+      <div><b>Still young</b><p>This is the first version. It was tested on one laptop with Intel graphics. If something looks wrong on yours, please <a href="https://github.com/AmirAliSalmani/Yumeji/issues">say so</a>.</p></div>
+    </div>
+  </section>
+  <footer>
+    <p>Yumeji is free (MIT licence). An idea by AmirAli Salmani. Claude, an AI by Anthropic, wrote the code and drew the pictures.</p>
+    <p>If you build on it, please mention AmirAli Salmani and link here. Stories, fan art and videos are welcome: please mention Yumeji and link back here.</p>
+  </footer>
+</main>
+<script src="valley.js"></script>
+<script>
+const $ = q => document.querySelector(q), form = document.forms[0], view = $('#now'), before = $('#before'), stage = $('.stage'), frame = $('.frame'), slider = $('#when'), strip = $('#strip'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const M = DATA.meta, W = 1168, H = 724, w = 584, h = 362, START = M.N0 * 1.6, LEN = M.LEN, FAST = 144, MORNING = 1500, wait = ms => new Promise(r => setTimeout(r, ms)), say = s => { const e = $('#said'); if (e.textContent !== s) e.textContent = s; };
+const unpack = async s => new Uint8Array(await new Response(new Blob([Uint8Array.from(atob(s), c => c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+const gl = view.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' }), side = gl && gl.getExtension('KHR_parallel_shader_compile'), made = []; let P = [];
+const HEAD = `#version 300 es
+precision highp float; precision highp int; precision highp sampler2D;
+uniform vec3 iResolution; uniform float iTime, uLab, labK, labS, labM, labR, labB; uniform int iFrame; uniform vec3 iBackgroundColor; uniform sampler2D iChannel0; out vec4 lab_out;
+#define FROZEN uLab
+int bits(int v) { uint u = uint(v); u -= u >> 1 & 0x55555555u; u = (u & 0x33333333u) + (u >> 2 & 0x33333333u); return int((u + (u >> 4) & 0x0F0F0F0Fu) * 0x01010101u >> 24); }
+`, TAIL = `
+void main() { moment(); lab_out = vec4(clamp(scene(ivec2(gl_FragCoord.xy), canvas(PX).x), 0., 1.), 1.); }`;
+
+// ---- the painting programs of the terminal, one for each season. The page only tells them the time: how far between two lights, how long the clouds have been drifting, how much mist, whether it rains, how well a rainbow can be seen
+async function program(s) {
+  const text = HEAD + new TextDecoder().decode(await unpack(DATA.prog[s])) + TAIL, p = gl.createProgram();
+  for (const [kind, t] of [[gl.VERTEX_SHADER, '#version 300 es\nvoid main() { gl_Position = vec4(vec2(gl_VertexID & 1, gl_VertexID >> 1) * 4. - 1., 0., 1.); }'], [gl.FRAGMENT_SHADER, text]]) { const x = gl.createShader(kind); gl.shaderSource(x, t); gl.compileShader(x); gl.attachShader(p, x); }
+  gl.linkProgram(p); if (side) while (!gl.getProgramParameter(p, side.COMPLETION_STATUS_KHR)) await wait(20);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getAttachedShaders(p).map(x => gl.getShaderInfoLog(x)).join('\n') || gl.getProgramInfoLog(p) || 'link');
+  gl.useProgram(p); const at = n => gl.getUniformLocation(p, n); gl.uniform3f(at('iResolution'), W, H, 1); gl.uniform1i(at('iFrame'), 5); gl.uniform1i(at('iChannel0'), 0); return { p, t: at('uLab'), k: at('labK'), s: at('labS'), m: at('labM'), r: at('labR'), b: at('labB') };
+}
+
+// ---- the book: the terminal paints from one picture full of numbers. Here it is put together from its pieces, number for number the same
+const linear = new Uint8Array((M.ROOM + M.TABS) * 3), sheet = new Uint8Array(576 * 690 * 3);
+function write(s, i, film, k) {
+  const n = M.steps[i][2], at = (name, plus = 0) => (M.L[name] + plus) * 3, set = (a, b) => linear.set(b, a), part = (id, size, j = i) => P[id].subarray(j * size, j * size + size); linear.fill(0);
+  const b = M.base[`${s}-${n}`], f = M.films[`${film}-${s}-${n}`][k], c = part(M.tables[s], M.TAB), x = P[f.head], t = P[M.tiles[i]];
+  set(at('PAINT'), P[b.paint]); set(M.ROOM * 3, P[b.tabs]); set(at('BREATHS'), P[f.rec]); set(at('LEAVES'), P[b.leaves]); set(at('SKYMAP'), part(M.map, at('BLOCKS') - at('SKYMAP'))); set(M.ROOM * 3 - t.length, t);
+  set(at('BLOCKS'), P[f.body]); if (f.lamps) { set((f.lamps - M.FRONT) * 3, P[M.storm]); set(f.lamps * 3, part(f.shade, (f.n + 1) * 24)); }
+  set(at('HEAD'), x.subarray(0, 48)); set(at('HEAD', 16), c.subarray(0, 96)); set(at('HEAD', 48), x.subarray(48)); set(at('HEAD', 50), c.subarray(102, 129)); set(at('PAL'), c.subarray(129, 1665)); set(at('HPAL'), c.subarray(1665, 2049)); set(at('STORM'), c.subarray(2049)); return linear;
+}
+function lay(d) {      // the numbers as a picture: the main part at the bottom, the small tables beside it, the drawings above
+  for (let y = 0; y < 224; y++) { sheet.set(d.subarray(y * 1536, y * 1536 + 1536), y * 1728); sheet.set(d.subarray(M.ROOM * 3 + y * 192, M.ROOM * 3 + y * 192 + 192), y * 1728 + 1536); }
+  for (let y = 224, a = M.LOW * 3; y < 690; y++, a += 768) sheet.set(d.subarray(a, a + 768), y * 1728 + 960); return sheet;
+}
+const shelf = new Map(), blank = () => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.SRGB8, W, H); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST); return t; };
+function book(s, i, film, k) {      // the last few are kept
+  const key = [s, i, film, k].join(); let t = shelf.get(key); if (t) { shelf.delete(key); shelf.set(key, t); return t; }
+  if (shelf.size > 9) { const [old] = shelf.keys(); t = shelf.get(old); shelf.delete(old); } else t = blank(); shelf.set(key, t);
+  gl.bindTexture(gl.TEXTURE_2D, t); gl.texSubImage2D(gl.TEXTURE_2D, 0, W - 576, 0, 576, 690, gl.RGB, gl.UNSIGNED_BYTE, lay(write(s, i, film, k))); return t;
+}
+
+// ---- the films of the two: what is said when, where a new part begins, and which waiting is left out
+const T = (film, s, name) => { const f = M.times[`${film}-${s}`].first; return f[name] ?? f[name + '_snow'] ?? 0; }, L = (film, s, n) => M.times[`${film}-${s}`].lights[n][0], CALM = { film: 'calm', t: 1.2, play: false, leave: false }, FIRST = NEWYEAR ? { film: 'newyear', s: 3, at: M.eve12, t: 4.4 } : { film: 'sketch', s: 0, at: M.hers.sketch[1], t: T('sketch', 0, 'sketch_in') + 2.4 };      // FIRST: how the page begins
+const HERS = {      // the stories of Wren alone: what is said, during which of its films, how many seconds after its beginning, and whether "Next part" goes there
+  sketch: [['sketch_in', -.6, 'Wren comes with her sketchbook', 1], ['sketch_in', 12, 'She draws the mill'], ['sketch_look', 1.5, 'With the pencil she measures the mountain', 1], ['gust_she_draw', 0, 'A little wind'], ['gust_she_draw', 6, 'She draws on'], ['sketch_cat', 2.5, 'The cat would like to see it, too', 1], ['sketch_cat', 10, 'It lies down, right on the paper'], ['sketch_pet', .5, 'So much for drawing'], ['sketch_out', 2.5, 'Is the drawing still in one piece?', 1], ['sketch_out', 11, 'Home']],
+  clouds: [['clouds_in', -.6, 'Nothing to do today', 1], ['clouds_in', 10, 'She lies down in the grass'], ['she_sky', 4, 'The clouds drift by'], ['clouds_trace', .5, 'She follows one with her finger', 1], ['gust_she_sky', 0, 'A little wind'], ['clouds_dandelion', 1.5, 'A dandelion', 1], ['clouds_dandelion', 4.5, 'And all of it flies away'], ['clouds_out', 2, 'Time to get up', 1]],
+  leaf: [['leaf_in', -.6, 'An afternoon in autumn', 1], ['leaf_in', 5, 'A leaf dances down, and she catches it'], ['leaf_light', 1, 'Against the sun it begins to glow', 1], ['gust_she_leaf', 0, 'The wind rises'], ['leaf_go', .5, 'Now the wind wants it back', 1], ['leaf_go', 2.4, 'She lets it go'], ['leaf_go', 7.5, 'Home']]
+};
+const FILM = {
+  calm: () => ({ say: [], parts: [], cuts: [] }),
+  rain: s => { const [a, b] = M.times[`rain-${s}`].pour, [c] = M.times[`rain-${s}`].bow; return { say: [[0, 'The wind rises'], [9, 'Dark clouds climb over the mountain'], [a, 'The first drops'], [a + 12, 'Rain'], [M.off, 'The clouds move on'], [c + 1, 'bow'], [c + 74, '']], parts: [a - 1.5, M.off, c - .6], cuts: [] }; },
+  home: s => { const a = T('home', s, 'far_in'); return { say: [[0, 'Time to go home'], [a + 1, 'Behind the tree, and along the shore'], [L('home', s, 1), 'The light in the big room goes on'], [L('home', s, 2), 'And a little later the one under the roof']], parts: [a + 1.5, L('home', s, 1) - 4], cuts: [] }; },
+  ...Object.fromEntries(Object.keys(HERS).map(k => [k, s => { const a = n => T(k, s, n), c = a('far_in_she'); return { say: [[0, 'Wren goes out alone'], [a('far_out_she') + 6, 'Rowan looks after her from the door'], [a('far_out_she') + 11.5, 'Along the shore, and the cat goes first'], ...HERS[k].map(([n, d, x]) => [a(n) + d, x]), [c + 1, 'Home along the shore'], [c + 26.5, 'He opens the door for her']], parts: [...HERS[k].filter(x => x[3]).map(([n]) => a(n) - .4), c + 1.5], cuts: [] }; }])),
+  newyear: s => { const a = T('newyear', s, 'gazing'), b = T('newyear', s, 'hugging'), c = T('newyear', s, 'out'), d = T('newyear', s, 'far_in'); return {
+    say: [[0, 'The last minutes of the year'], [a + 5, 'Fireworks over the far shore'], [a + 15, 'And the lake shows it all again'], [a + 26, ''], [a + 41.5, 'Midnight'], [b, 'Happy New Year'], [c - 1.5, 'Time to go home'], [d + 1, 'Home along the shore'], [L('newyear', s, 1), 'The light in the big room goes on'], [L('newyear', s, 2), 'And a little later the one under the roof'], [L('newyear', s, 3), 'Late at night one light after the other goes out'], [L('newyear', s, 4) - 1, 'Good night']],
+    parts: [a + 1.6, a + 24, a + 38, b - 1, c - .5, L('newyear', s, 1) - 4], cuts: [] }; },
+  evening: s => { const a = T('evening', s, 'come_tea'), b = T('evening', s, 'tea'), c = T('evening', s, 'leave_tea'), d = T('evening', s, 'far_in'); return {
+    say: [[0, 'Both are at home'], [L('evening', s, 1) - 1, 'They go out, and the lights go off behind them'], [14, 'Along the shore with the lantern'], [a, 'He hangs it on the low branch'], [a + 7, 'She spreads the blanket'], [a + 15, 'Tea'], [T('evening', s, 'gust_tea') + 1, 'The wind makes the lantern swing, and its light with it'], [T('evening', s, 'flake'), 'Something has landed on her nose'], [c, 'They pack up, and he takes the lantern along'], [d + 1, 'Home along the shore'], [L('evening', s, 3), 'The light in the big room goes on'], [L('evening', s, 4), 'And a little later the one under the roof'], [L('evening', s, 6), 'Late at night one light after the other goes out'], [L('evening', s, 7) + 3, 'Good night']],
+    parts: [a - 3.4, b, T('evening', s, 'gust_tea') - .5, c - .5, d + 1.5, L('evening', s, 3) - 4], cuts: [[L('evening', s, 6) + 6, L('evening', s, 7) - 3]] }; }
+}, known = {}, plan = () => known[now.film + now.s] ??= FILM[now.film](now.s);
+
+// ---- the moment that is shown
+const now = { ...CALM, ...FIRST, damp: 0 }, soft = u => (u = Math.max(0, Math.min(1, u)), u * u * (3 - 2 * u)), blend = ([a, b], k) => a + (b - a) * k;      // at: seconds since the morning; t: seconds in the film of the two; damp: how much mist the last rain has left
+const step = x => { const T = M.steps; let a = 0, b = T.length - 1; while (a < b) { const m = a + b + 1 >> 1; if (T[m][0] <= x) a = m; else b = m - 1; } return a; }, spot = at => { const i = step(at), [a, e] = M.steps[i]; return [i, (at - a) / (e - a)]; };
+const chapter = (film, s, n, t) => { const F = M.films[`${film}-${s}-${n}`], b = Math.floor((Math.floor((START + t) * 15 + .02)) / 24); let k = F.length - 1; while (k > 0 && F[k].first > b) k--; return k; }, clear = () => { const [i, k] = spot(now.at); return blend(M.bow[i], k); };
+function mist(i, k) {
+  if (now.film === 'rain') { const d = P[M.damp[now.s]], b = now.t / 1.6, j = Math.min(Math.floor(b), M.breaths - 2), a = i * M.breaths + j; return (d[a] + (d[a + 1] - d[a]) * Math.min(1, b - j)) / 255; }
+  return Math.max(blend(M.mist[now.s][i], k), .66 * soft(now.damp * 1.25) * (1 - .4 * M.dark[i]));
+}
+function draw(q, tex, i, k, t, fog, wet, bow) { gl.viewport(0, 0, w, h); gl.useProgram(q.p); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1f(q.t, START + t); gl.uniform1f(q.k, k); gl.uniform1f(q.s, k * (M.steps[i][1] - M.steps[i][0])); gl.uniform1f(q.m, fog); gl.uniform1f(q.r, wet); gl.uniform1f(q.b, bow); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+const fits = () => `${now.film}-${now.s}-${M.steps[step(now.at)][2]}` in M.films;      // her scenes need daylight, the evening and the fireworks need the night
+let shown = null;      // what was painted last
+function paint() {
+  const [i, k] = spot(now.at), n = M.steps[i][2], wet = now.film === 'rain' ? 1 : 0; if (shown && now.play && M.steps[shown[2]][2] !== n) soften(350);
+  shown = [made[now.s], book(now.s, i, now.film, chapter(now.film, now.s, n, now.t)), i, k, now.t, mist(i, k), wet, blend(M.bow[i], k)]; draw(...shown);
+}
+function soften(ms) { if (!shown) return; draw(...shown); before.getContext('2d').drawImage(view, 0, 0); before.getAnimations().forEach(a => a.cancel()); before.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms, easing: 'ease-in-out' }); }      // the last picture fades out over the new one
+function show(what, ms = 600) { if (!made[3]) return; soften(ms); Object.assign(now, what); if (!M.steps[step(now.at)][2]) { if (now.film === 'evening') now.at = M.eve; if (now.film === 'newyear') now.at = M.eve12; } paint(); tell(); }
+function tell() {
+  const p = plan(), t = now.t, on = (id, x) => $(id).setAttribute('aria-pressed', x); let s = ''; for (const [a, x] of p.say) if (t >= a) s = x; if (s === 'bow') s = clear() > .25 ? 'A rainbow' : ''; if (now.dawn > 0) s = now.later ? 'A little later' : now.year ? 'The first morning of the year' : 'The next morning';
+  say(now.play && now.film === 'calm' ? '' : s); $('#play').textContent = now.play ? 'Pause' : 'Play the day'; $('#rain').textContent = now.film === 'rain' && t < M.off && !now.leave ? 'Let it stop' : 'Rain'; on('#rain', now.film === 'rain'); on('#home', now.film === 'home'); on('#evening', now.film === 'evening'); on('#fire', now.film === 'newyear'); for (const k in HERS) on('#' + k, now.film === k);
+  $('#next').hidden = !p.parts.length; slider.value = now.at; slider.setAttribute('aria-valuetext', ['Morning', 'Day', 'Evening', 'Night'][Math.floor(now.at / 3600)]); form.s.value = now.s; const src = DATA.bands[now.s]; if (strip.src !== src) strip.src = src;
+}
+
+// ---- what can be called
+const bright = () => clear() > 1 ? now.at : 3100, her = (k, t) => show({ ...CALM, film: k, s: M.hers[k][0], at: M.hers[k][1], t });
+const CALL = {
+  wind: () => show({ ...CALM, t: 3.9 }), rain: () => show({ ...CALM, film: 'rain', t: 0, damp: 0 }), bow: () => show({ ...CALM, film: 'rain', t: M.times[`rain-${now.s}`].bow[0] - 1.2, at: bright() }), home: () => show({ ...CALM, film: 'home', t: 0, at: M.dusk }), evening: () => show({ ...CALM, film: 'evening', t: 0, at: M.eve }), fire: () => show({ ...CALM, film: 'newyear', s: 3, t: 3.6, at: M.eve12 }),
+  ...Object.fromEntries(Object.keys(HERS).map(k => [k, () => her(k, T(k, M.hers[k][0], k + '_in') - .4)])), out: () => her('sketch', T('sketch', 0, 'far_out_she') - .4)
+};
+const call = k => { run = true; now.dawn = 0; CALL[k](); };
+function after() { const f = now.film, day = f === 'rain' || f in HERS; return { ...CALM, at: day ? now.at : MORNING, dawn: f === 'rain' ? 0 : 5, later: day, year: f === 'newyear', damp: 0 }; }      // what comes when a film is over
+function next() { const p = plan().parts.find(x => x > now.t + 1.5); run = true; if (p) show({ t: p, leave: false }); else show({ ...after(), ...(now.film === 'rain' && { damp: .8 }) }, 900); }
+
+function fail() { form.hidden = true; say('The moving picture does not run here, this is a still one.'); }
+function size() {      // two points of the screen (or more) for one point of the painting, never anything in between
+  const r = devicePixelRatio, main = frame.parentElement, all = main.clientWidth, room = all - 2 * parseFloat(getComputedStyle(main).paddingLeft), k = Math.max(2, Math.floor(room * r / w)), was = stage.offsetWidth, wide = w * k / r, roll = $('.roll');
+  stage.style.width = wide + 'px'; stage.style.height = h * k / r + 'px'; main.classList.toggle('tight', wide > room); roll.style.overflowX = wide - all > wide * .08 ? 'auto' : 'hidden'; if (was !== stage.offsetWidth) roll.scrollLeft = 1e6;
+  form.style.width = Math.min(wide, room) + 'px'; $('.time').style.setProperty('--strip', 14 * Math.max(1, Math.round(2 * r)) / r + 'px');
+}
+let last = 0, seen = true, run = !still, told = 0;
+function tick(z) {
+  requestAnimationFrame(tick); const d = Math.min(.1, (z - last) / 1000); last = z; if (!run || !seen || document.hidden) return; const p = plan(), was = now.t, gone = now.play ? d * FAST : d, end = M.times[`${now.film}-${now.s}`].len - .5;
+  now.t += d; now.at += gone; now.damp = Math.max(0, now.damp - gone / 240); if (now.dawn > 0) now.dawn -= d; if (now.at >= LEN) { soften(700); now.at = 0; }
+  if (!fits()) return show({ ...CALM, at: now.at }, 1200);
+  if (now.leave && now.t > M.times[`rain-${now.s}`].pour[0]) { if (now.t < M.off) { soften(700); now.t = M.off; } now.leave = false; }
+  for (const [a, b] of p.cuts) if (was < a && now.t >= a) { soften(900); now.t = b; }
+  if (now.t > end) { if (now.film === 'calm') { soften(700); now.t = 1; } else return show({ ...after(), ...(now.film === 'rain' && { damp: M.after }) }, 1200); }
+  paint(); if (z - told > 120) { told = z; tell(); }
+}
+$('#play').addEventListener('click', () => { run = true; if (!now.play && now.film !== 'calm') show({ ...CALM, play: true }); else { now.play = !now.play; tell(); } });
+$('#rain').addEventListener('click', () => { if (now.film === 'rain' && now.t < M.off && !now.leave) { now.leave = true; tell(); } else call('rain'); }); for (const k of ['wind', 'bow', 'home', 'evening', 'fire', ...Object.keys(HERS)]) $('#' + k).addEventListener('click', () => call(k)); $('#next').addEventListener('click', next);
+for (const b of document.querySelectorAll('[data-show]')) b.addEventListener('click', () => { call(b.dataset.show); frame.scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' }); });
+slider.addEventListener('input', () => { now.at = +slider.value; now.damp = 0; now.dawn = 0; if (!fits()) return show({ ...CALM, at: now.at }); if (made[3]) { paint(); tell(); } });
+slider.addEventListener('keydown', e => { const d = { ArrowLeft: -240, ArrowDown: -240, ArrowRight: 240, ArrowUp: 240, PageDown: -1800, PageUp: 1800 }[e.key]; if (d) { e.preventDefault(); slider.value = now.at + d; slider.dispatchEvent(new Event('input')); } });
+form.addEventListener('change', e => { if (e.target === slider) return; const s = +new FormData(form).get('s'); show({ ...((now.film in HERS || now.film === 'newyear') && CALM), s }); }); form.addEventListener('submit', e => e.preventDefault());
+$('#copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('#get').textContent); $('#copy').textContent = 'Copied'; } catch { getSelection().selectAllChildren($('#get')); $('#copy').textContent = 'Ctrl+C'; } setTimeout(() => { $('#copy').textContent = 'Copy'; }, 2000); });
+new IntersectionObserver(L => { seen = L[0].isIntersecting; }).observe(stage); addEventListener('resize', size); size(); slider.value = now.at; strip.src = DATA.bands[now.s];
+(async () => {      // translating a program makes everything stand still for a moment. So all four are ready, and have painted once, before anything moves
+  if (!gl || !window.DecompressionStream) return fail(); view.addEventListener('webglcontextlost', () => { stage.classList.remove('on'); run = false; say('The picture has stopped. Please reload the page.'); }); say('Painting the seasons…'); await wait(30);
+  try { P = await Promise.all(DATA.pieces.map(unpack)); const names = ['spring', 'summer', 'autumn', 'winter'], t = blank(); for (const s of [0, 1, 2, 3]) { say(`Painting ${names[s]}…`); await wait(20); const q = await program(s); draw(q, t, 0, 0, 1, 0, 0, 0); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); made[s] = q; } gl.deleteTexture(t); } catch (e) { console.error(e); return fail(); }
+  paint(); stage.classList.add('on'); tell(); last = performance.now(); requestAnimationFrame(tick);
+})();
+</script>

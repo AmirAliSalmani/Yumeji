@@ -1,0 +1,31 @@
+# After every change: does Yumeji go in, work and come out again on other Linux systems, with bash, zsh and fish? (tests/try.py)
+# The picture itself needs a real Ghostty and a graphics chip, so it is not tested here
+name: try it
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  try:
+    name: ${{ matrix.image }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { image: "ubuntu:26.04", get: "apt-get update && apt-get install -y git python3 curl zsh fish procps gcc libc6-dev" }
+          - { image: "ubuntu:24.04", get: "apt-get update && apt-get install -y git python3 curl zsh fish procps gcc libc6-dev busybox" }
+          - { image: "debian:12", get: "apt-get update && apt-get install -y git python3 curl zsh fish procps" }
+          - { image: "fedora:latest", get: "dnf install -y git python3 curl zsh fish procps-ng gawk" }
+          - { image: "archlinux:latest", get: "pacman -Syu --noconfirm git python curl zsh fish gcc" }
+          - { image: "opensuse/tumbleweed:latest", get: "zypper --non-interactive install git python3 curl zsh fish procps tar gzip shadow" }
+    container: ${{ matrix.image }}
+    steps:
+      - name: get the shells
+        run: ${{ matrix.get }}
+      - name: get Yumeji
+        run: |
+          useradd -m you && mkdir /yumeji && cd /yumeji && git init -q .
+          git fetch -q --depth 1 "https://github.com/$GITHUB_REPOSITORY" "$GITHUB_SHA" && git checkout -q FETCH_HEAD && chown -R you /yumeji
+      - name: try it
+        run: su you -c 'cd ~ && python3 /yumeji/tests/try.py'

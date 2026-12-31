@@ -1,0 +1,10 @@
+/* the bar above the valley (night): only in the terminal, all other windows keep the colours of your desktop */
+:root {
+  --headerbar-bg-color: #221a2c;
+  --headerbar-backdrop-color: #221a2c;
+  --headerbar-fg-color: #f8e6df;
+  --headerbar-border-color: #f8e6df;
+}
+
+/* the ground of the window until the first picture is there: no light flash before the night */
+window.background { background-color: #221a2c; }

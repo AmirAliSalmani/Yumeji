@@ -1,0 +1,4 @@
+#!/bin/sh
+# yumeji   the command. Alone it shows all its words
+here=$(dirname "$(readlink -f "$0")"); py=/usr/bin/python3; [ -x "$py" ] || py=python3
+exec "$py" -IS "$here/command.py" "$@"

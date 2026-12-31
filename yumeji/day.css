@@ -1,0 +1,10 @@
+/* the bar above the valley (day): only in the terminal, all other windows keep the colours of your desktop */
+:root {
+  --headerbar-bg-color: #fffaf5;
+  --headerbar-backdrop-color: #fffaf5;
+  --headerbar-fg-color: #4a2c24;
+  --headerbar-border-color: #4a2c24;
+}
+
+/* the ground of the window until the first picture is there */
+window.background { background-color: #fffaf5; }
