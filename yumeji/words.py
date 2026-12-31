@@ -306,7 +306,7 @@ def helps():
     f = lambda name, words, more='': f'{name}\t' + ' '.join(KEY + x + PLAIN for x in words.split()) + (f'  {SOFT}{more}{PLAIN}' if more else '')
     two, her = [n for n in PLAY if n not in HERS], [n for n in PLAY if n in HERS]
     return '\n'.join([
-        f('', 'yumeji fireworks', 'One word behind the name, and it happens. These are the words:'), '',
+        f('', 'yumeji fireworks', "It all happens by itself. If you can't wait, one word behind the name calls a scene:"), '',
         f('The two', ' '.join(two)), f('Wren alone', ' '.join(her)), f('Passing by', 'train cranes birds flock fireworks rainbow'), f('Weather', 'rain snow sakura fireflies', 'the same word again, and it stops'),
         f('Light', 'night day calm', 'light letters, dark letters, or only your words'), f('Extras', 'neko sparkle focus', 'the cat, stars at your cursor, a fainter picture'),
         f('Time', 'clock', 'a day in the valley lasts four hours, or follows your own clock'), f('', 'quiet', 'nobody comes by themselves until you call the next scene'),

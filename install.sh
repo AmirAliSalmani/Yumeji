@@ -32,6 +32,10 @@ ghostty_here() {      # how this Linux gets Ghostty (from https://ghostty.org/do
   esac
 }
 
+welcome() {      # the last words, when somebody comes for the first time
+  printf '%s\n' '' "Welcome to the valley. You don't have to type anything: every ten minutes" 'or so somebody comes along, and the wind, the hours and the seasons take' "care of the rest. The words are only for the moments when you can't wait."
+}
+
 main() {
   version='' options=''
   while [ $# -gt 0 ]; do
@@ -50,9 +54,12 @@ main() {
   py=/usr/bin/python3; [ -x "$py" ] || py=$(command -v python3) || stop "Yumeji needs Python 3. Your package manager has it under the name python3."
   "$py" -IS -c 'import sys; sys.exit(sys.version_info < (3, 9))' || stop "Yumeji needs Python 3.9 or newer."
 
+  if [ -e "$HOME/.local/lib/yumeji" ]; then first=''; else first=1; fi
   here=${0%install.sh}      # "curl ... | bash" has no file name
   if [ "$here" != "$0" ] && [ -f "${here:-./}yumeji/setup.py" ] && [ -z "$version" ]; then
-    exec "$py" -IS "${here:-./}yumeji/setup.py" install $options
+    "$py" -IS "${here:-./}yumeji/setup.py" install $options
+    if [ "$first" ]; then welcome; fi
+    exit 0
   fi
   command -v curl > /dev/null || stop "I need curl to fetch Yumeji. Your package manager has it."
   tag=v${version#v}
@@ -70,6 +77,7 @@ main() {
   wait "$fetch" || stop "That did not work. Nothing has changed on your computer."
   mkdir "$tmp/in"; tar -xzf "$tmp/yumeji.tar.gz" -C "$tmp/in" --strip-components=1 || stop "The file did not arrive in one piece. Please try again."
   "$py" -IS "$tmp/in/yumeji/setup.py" install --version "${tag#v}" $options
+  if [ "$first" ]; then welcome; fi
 }
 
 main "$@"      # at the very end: if the net is cut off in the middle, nothing happens

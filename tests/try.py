@@ -152,10 +152,13 @@ try:
     release('v1.0')
     code, text = run('sh', '-c', f'cat "{copy}/install.sh" | bash')      # like "curl ... | bash"
     check('installing through the one line', code == 0 and 'Yumeji 1.0 is in your terminal' in text, text)
+    check('and it says that everything happens by itself', text.rstrip().endswith("The words are only for the moments when you can't wait."), text)
     after = files()
     check('your own lines are untouched', all(after[k].startswith(v) for k, v in before.items()), sorted(after))
     code, text = run('bash', copy + '/install.sh')
-    check('installing a second time changes none of your files', code == 0 and all(after[k] == files()[k] for k in before), text)
+    check('installing a second time changes none of your files', code == 0 and 'moments' not in text and all(after[k] == files()[k] for k in before), text)
+    code, text = run('sh', home + '/.local/bin/yumeji')
+    check('yumeji alone shows all the words', code == 0 and 'It all happens by itself' in text and all(re.search(rf'\b{x}\b', text) for x in ('picnic', 'sketch', 'fireworks', 'rain', 'calm', 'quiet', 'undo')), text)
     say = {'bash': 'echo pid=$$', 'zsh': 'echo pid=$$', 'fish': 'echo pid=$fish_pid'}
     for name, path in shells.items():
         if not path:
